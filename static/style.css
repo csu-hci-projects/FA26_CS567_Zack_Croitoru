@@ -1,0 +1,553 @@
+
+/* Global colors */
+:root {
+    --navy: #183653;
+    --blue: #24588e;
+    --light-blue: #e7f0fc;
+    --background: #f1f5fa;
+    --white: #ffffff;
+    --text: #263b50;
+    --muted: #526477;
+    --border: #dce5ef;
+}
+
+/* General page layout */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 20px 60px;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+h1 {
+    color: var(--navy);
+    text-align: center;
+    font-size: 32px;
+    margin: 0 0 30px;
+}
+
+h2 {
+    color: var(--navy);
+    font-size: 25px;
+    margin-top: 0;
+}
+
+h3 {
+    color: var(--blue);
+    font-size: 19px;
+    margin-top: 28px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+a {
+    color: var(--blue);
+}
+
+/* Main screen containers */
+#consent-screen,
+#instructions-screen,
+#preferences-screen,
+#research-screen,
+#recommendation-screen,
+#post-task-screen,
+#final-survey-screen,
+#debrief-screen {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 36px 44px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 5px 24px rgba(24, 54, 83, 0.06);
+    text-align: left;
+}
+
+/* General buttons */
+button {
+    padding: 12px 22px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: var(--navy);
+}
+
+button:disabled {
+    background: #b8c5d3;
+    cursor: not-allowed;
+}
+
+/* Accessible focus indicator */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #6ca3df;
+    outline-offset: 3px;
+}
+
+/* Preference selection */
+#preferences {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+}
+
+#preferences label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    background: var(--white);
+}
+
+#preferences label:hover {
+    background: var(--light-blue);
+}
+
+#preferences label:has(input:checked) {
+    background: var(--light-blue);
+    border-color: var(--blue);
+}
+
+#preferences input {
+    accent-color: var(--blue);
+}
+
+#selection-count {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Research trail */
+#research-trail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+#research-trail details {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#research-trail summary {
+    padding: 16px 20px;
+    background: #f6f9fc;
+    color: var(--navy);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#research-trail summary:hover {
+    background: var(--light-blue);
+}
+
+#research-trail details[open] summary {
+    background: var(--light-blue);
+}
+
+#research-trail details > div {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    line-height: 1.7;
+}
+
+#research-trail details > div p {
+    margin: 8px 0;
+}
+
+/* Recommendation explanation */
+#recommendation-explanation {
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.8;
+    text-align: left;
+}
+
+/* Survey form basics */
+#post-task-screen label,
+#final-survey-screen label {
+    display: block;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    #consent-screen,
+    #instructions-screen,
+    #preferences-screen,
+    #research-screen,
+    #recommendation-screen,
+    #post-task-screen,
+    #final-survey-screen,
+    #debrief-screen {
+        padding: 24px 20px;
+    }
+
+    #preferences {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}
+
+/* Main action buttons */
+#begin-experiment-button,
+#search-button,
+#continue-button,
+#submit-task-survey,
+#submit-final-survey {
+    display: block;
+    margin: 24px 0 0 auto;
+}
+
+/* Consent buttons */
+#consent-options {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+/* Back navigation */
+#back-to-research-button {
+    margin-top: 24px;
+}
+
+/* Center research dropdown content */
+#research-trail details {
+    text-align: center;
+}
+
+#research-trail summary {
+    text-align: center;
+}
+
+#research-trail details > div {
+    text-align: center;
+}
+
+/* Center research evidence toggle */
+#view-research-button {
+    display: block;
+    margin: 24px auto;
+}
+
+/* Center screen headings */
+#consent-screen h2,
+#instructions-screen h2,
+#preferences-screen h1,
+#research-screen h2,
+#recommendation-screen h2,
+#post-task-screen h2,
+#final-survey-screen h2,
+#debrief-screen h2 {
+    text-align: center;
+}
+
+/* Recommendation screen buttons */
+#back-to-research-button {
+    float: left;
+    margin-top: 24px;
+}
+
+#accept-button,
+#decline-button {
+    float: right;
+    margin-top: 24px;
+    margin-left: 10px;
+}
+
+/* Prevent floated buttons from escaping the card */
+#recommendation-screen::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* Center research screen introduction */
+#research-screen > p {
+    text-align: center;
+}
+
+/* Research and recommendation section headings */
+#research-screen h3,
+#recommendation-screen h3 {
+    text-align: center;
+    color: var(--navy);
+    margin-top: 28px;
+    margin-bottom: 16px;
+}
+
+/* Recommended hotel highlight */
+#search-result {
+    max-width: 600px;
+    margin: 24px auto;
+    padding: 22px 28px;
+
+    background-color: var(--light-blue);
+    border: 1px solid #c5d9ef;
+    border-left: 5px solid var(--blue);
+    border-radius: 10px;
+
+    color: var(--navy);
+    font-size: 21px;
+    font-weight: 700;
+    text-align: center;
+
+    box-shadow: 0 3px 12px rgba(24, 54, 83, 0.05);
+}
+
+/* Survey question containers */
+.survey-question {
+    margin: 24px 0;
+    padding: 20px;
+    background: #f8fafd;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.survey-question > p {
+    margin: 0 0 16px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+/* Rating scale */
+.rating-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.rating-options > span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.rating-options label {
+    display: inline-flex;
+    margin: 0;
+    cursor: pointer;
+}
+
+.rating-options input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.rating-options label span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--navy);
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.rating-options label:hover span {
+    background: var(--light-blue);
+}
+
+.rating-options input:checked + span {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+.rating-options input:focus-visible + span {
+    outline: 3px solid #6ca3df;
+    outline-offset: 3px;
+}
+
+/* Final survey answer options */
+.choice-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.choice-options label {
+    display: inline-flex;
+    margin: 0;
+    cursor: pointer;
+}
+
+.choice-options input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.choice-options label span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--navy);
+    font-weight: 500;
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.choice-options label:hover span {
+    background: var(--light-blue);
+}
+
+.choice-options input:checked + span {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+}
+
+.choice-options input:focus-visible + span {
+    outline: 3px solid #6ca3df;
+    outline-offset: 3px;
+}
+
+/* Keep final survey answer options on one row */
+#final-survey-screen .choice-options {
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+#final-survey-screen .choice-options label {
+    flex: 1;
+    min-width: 0;
+}
+
+#final-survey-screen .choice-options label span {
+    width: 100%;
+    padding: 12px 8px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* Allow wrapping on smaller screens */
+@media (max-width: 650px) {
+    #final-survey-screen .choice-options {
+        flex-wrap: wrap;
+    }
+}
+
+/* Equal-sized final survey answer buttons */
+#final-survey-screen .choice-options label {
+    flex: 1;
+    min-width: 0;
+}
+
+#final-survey-screen .choice-options label span {
+    width: 100%;
+    min-height: 70px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Inline validation messages */
+.error-message {
+    color: #b42318;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+    margin: 12px 0 6px;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+#debrief-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+#withdraw-data-button {
+    background: transparent;
+    color: #666;
+    border: 1px solid #aaa;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+}
+
+#withdraw-confirmation {
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 15px 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f8f8f8;
+    text-align: center;
+}
+
+#withdraw-confirmation p {
+    margin-bottom: 15px;
+}
+
+#withdraw-confirmation button {
+    margin: 5px;
+}
